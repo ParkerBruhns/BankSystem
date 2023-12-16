@@ -23,21 +23,11 @@ void deposit(Account* person, int num) {
    *balptr =  *balptr + num;
 }
 
-void withdraw(int* balptr, int num) {
+void withdraw(Account* person, int num) {
+   int* balptr = &person->bal;
    *balptr = *balptr - num;
 }
 
-void print_file(FILE* file) {
-   if (file != NULL) {
-      char string[500];
-      while (fgets(string, 500, file)) {
-         printf("%s", string);
-      }
-   } else {
-      printf("File is null");
-      exit(10);
-   }
-}
 
 Account* populate_users(Account* users, FILE* file, int* user_count) {
    const int max_size = 100;
@@ -114,4 +104,47 @@ void change_pin(Account *user) {
    int fresh_pin = atoi(new_pin);
    printf("Your new pin is: %d", fresh_pin);
    user->pin = fresh_pin;
+}
+
+char* user_to_csv(Account* user) {
+   char* string = malloc(100 * sizeof(char));
+
+   // char* id = malloc(100 * sizeof(char));
+   char id[100];
+   sprintf(id, "%d", user->id);
+   strcpy(string, id);
+   strcat(string, ",");
+
+   char* name = user->name;
+   strcat(string, name);
+   strcat(string, ",");
+
+   // char* bal = malloc(100 * sizeof(char));
+   char bal[100];
+   sprintf(bal, "%d", user->bal);
+   strcat(string, bal);
+   strcat(string, ",");
+
+   // char* pin = malloc(4 * sizeof(char));
+   char pin[4];
+   sprintf(pin, "%d", user->pin);
+   strcat(string, pin);
+
+   printf("String: %s\n", string);
+   return string;
+}
+
+void store_users(Account* users, int users_length, FILE* file) {
+   char* output = malloc(1000 * sizeof(char));
+   printf("Users_length: %d\n", users_length);
+   for (int i = 0; i < users_length; i++) {
+      char* string = user_to_csv(&users[i]);
+
+      printf("CSV - %d: %s\n", i, string);
+
+      strcat(output, string);
+      fputs(string, file);
+   }
+
+   printf("Output:\n%s\n", output);
 }

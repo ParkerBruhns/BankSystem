@@ -3,19 +3,20 @@
 #include <stdlib.h>
 #include <string.h>
 
-Account* login(Account* users, int users_len, int* user_index) {
-   Account* user = malloc(sizeof(Account));
+Account* login(Account* users, int users_num, int* user_index) {
+   Account* user;
    int continu = 1;
    int attempts = 0;
 
    printf("Please login\n");
-   while (continu == 1) {
-      char* name;
+   while (continu == 1 && attempts < 5) {
+      char name[100];
       printf("\tUsername: ");
       scanf("%s", name);
-      for (int i = 0; i < users_len; i++) {
+      for (int i = 0; i < users_num; i++) {
          if (strcmp(users[i].name, name) == 0) {
             *user_index = i;
+            user = malloc(sizeof(Account));
             user = &users[i];
             continu = 0;
             break;
@@ -26,7 +27,7 @@ Account* login(Account* users, int users_len, int* user_index) {
          printf("That username does not exist, please try again.\n");
       }
 
-      if (attempts > 5) {
+      if (attempts >= 5) {
          printf("You ran out of attempts, please try again later!");
          sleep(60);
          return NULL;
@@ -48,7 +49,6 @@ Account* login(Account* users, int users_len, int* user_index) {
 
       password = (int) strtol(pin, &remainder, 10);
 
-      printf("Pin- %d\n", password);
       if (password == user->pin) {
          return user;
       }
@@ -81,17 +81,17 @@ void sentinel_loop(Account* user) {
       switch (choice) {
          int number;
          case 1:
-            // printf("This option is not implemented yet. Please select another choice\n");
             printf("Your current balance is: %d\n", user->bal);
             break;
          case 2:
             printf("How much would you like to withdraw? ");
             scanf("%d", &number);
-            withdraw(&user->bal, number);
+            withdraw(user, number);
             break;
          case 3:
-            printf("How much would you like to withdraw? ");
+            printf("How much would you like to deposit? ");
             scanf("%d", &number);
+            deposit(user, number);
             break;
          case 4:
             change_pin(user);
