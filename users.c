@@ -44,7 +44,7 @@ Account* populate_users(Account* users, FILE* file, int* user_count) {
       char** tokens = string_split(string, &tokens_len, ",");
 
       int id = atoi(tokens[0]);
-      char* name = strdup(tokens[1]);
+      char* name = strdup(l_trim(tokens[1]));
       int bal = atoi(tokens[2]);
       int pin = atoi(tokens[3]);
 
@@ -102,7 +102,7 @@ void change_pin(Account *user) {
    }
 
    int fresh_pin = atoi(new_pin);
-   printf("Your new pin is: %d", fresh_pin);
+   printf("Your new pin is: %d\n", fresh_pin);
    user->pin = fresh_pin;
 }
 

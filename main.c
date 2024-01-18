@@ -9,21 +9,26 @@ int main (int argc, char * argv[]) {
    // Data file path
    const char* file_path = "data.txt";
 
-   // Open data file
+
+   // FILE* file2 = fopen(file_path, "r");
+   // print_file(file2);
+   // fclose(file2);
+
+   // FILE* file3 = fopen(file_path, "r");
+   // int file_len = file_length(file3, 500);
+   // printf("File length: %d\n", file_len);
+   // fclose(file3);
+
+   // Open data file that contains user data
    FILE* file = fopen(file_path, "r");
    if (file == NULL) {
       fprintf(stderr, "File creation failed\n");
       exit(EXIT_FAILURE);
    }
 
-   // print_file(file);
-   // int file_len = file_length(file, 500);
-   // printf("File length: %d\n", file_len);
-
-
    // Initialize and populate users
    Account* users = malloc(100 * sizeof(Account));
-   // Account users[100];
+
    int users_len;
    populate_users(users, file, &users_len);
    printf("Num users og: %d\n", users_len);

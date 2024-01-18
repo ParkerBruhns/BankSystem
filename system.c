@@ -5,30 +5,42 @@
 
 Account* login(Account* users, int users_num, int* user_index) {
    Account* user;
-   int continu = 1;
+   int cont = 1;
    int attempts = 0;
 
    printf("Please login\n");
-   while (continu == 1 && attempts < 5) {
+   while (cont == 1 && attempts < 5) {
       char name[100];
       printf("\tUsername: ");
       scanf("%s", name);
+      // char name2[100];
+      // strcpy(name2, name);
+      // printf("Name entered: %s\n", name);
+      
+      // Searches for new user in List
       for (int i = 0; i < users_num; i++) {
+
+         char user_name[100];
+         strcpy(user_name, users[i].name);
+         printf("Stored username: %s\n", user_name);
+
          if (strcmp(users[i].name, name) == 0) {
             *user_index = i;
             user = malloc(sizeof(Account));
             user = &users[i];
-            continu = 0;
+            cont = 0;
             break;
          }
       }
 
-      if (continu == 1) {
+      // If username did not exist
+      if (cont == 1) {
          printf("That username does not exist, please try again.\n");
       }
 
-      if (attempts >= 5) {
-         printf("You ran out of attempts, please try again later!");
+      // If user took more than 5 attempts
+      if (attempts == 5) {
+         printf("You ran out of attempts, please try again later!\n");
          sleep(60);
          return NULL;
       }
@@ -37,9 +49,10 @@ Account* login(Account* users, int users_num, int* user_index) {
 
    printf("Acconut: %s -- Bal: %d -- Pin: %d\n", user->name, user->bal, user->pin);
 
-   continu = 1;
+   // If username exists
+   cont = 1;
    attempts = 0;
-   while (continu == 1 && attempts < 5) {
+   while (cont == 1 && attempts < 5) {
       char pin[100];
       char* remainder;
       int password;
@@ -53,6 +66,7 @@ Account* login(Account* users, int users_num, int* user_index) {
          return user;
       }
 
+      // If user took more than 5 attempts
       if (attempts > 5) {
          printf("You ran out of attempts, please try again later!");
          sleep(60);
@@ -60,6 +74,9 @@ Account* login(Account* users, int users_num, int* user_index) {
       }
       attempts++;
    }
+   
+
+
    // exit(EXIT_FAILURE);
    return user;
 }
@@ -69,7 +86,7 @@ void sentinel_loop(Account* user) {
    while (choice != 6) {
       // sleep(2);
       // system("clear");
-      printf("What would you like to do?\n");
+      printf("\nWhat would you like to do?\n");
       printf("\t1: View my current balance\n");
       printf("\t2: Withdraw money from my account\n");
       printf("\t3: Deposit money into my account\n");
@@ -107,4 +124,15 @@ void sentinel_loop(Account* user) {
             break;
       }
    } 
+}
+
+Account create_user () {
+   char input[30];
+   printf("Would you like to create a new user?");
+   scanf("%s", input);
+
+   if (strcmp(input, "yes") == 1 || strcmp(input, "y") == 1) {
+
+   }
+   return new_user("Susanne", 1000000000, 2, 5678);
 }

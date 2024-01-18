@@ -1,3 +1,4 @@
+#include <ctype.h>
 #include <stdio.h>
 #include <stdlib.h>
 #include <string.h>
@@ -50,4 +51,9 @@ char** string_split(char* string, int* token_count, const char* delim) {
    *token_count = count;
 
    return array;
+}
+
+char* l_trim(char *s) {
+   while(isspace(*s)) s++;
+   return s;
 }
