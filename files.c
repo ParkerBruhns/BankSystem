@@ -17,19 +17,6 @@ int file_length(FILE *file, int max_line_length) {
    return count;
 }
 
-// void print_file(FILE* file) {
-//    if (file != NULL) {
-//       char string[500];
-//       while (fscanf(file, string)) {
-//          printf("%s", string);
-//       }
-//       
-//    } else {
-//       fprintf(stderr, "File passed into file_length is NULL");
-//       exit(EXIT_FAILURE);
-//    }
-// }
-
 void print_file(FILE* file) {
    if (file != NULL) {
         char buffer[500];

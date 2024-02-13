@@ -9,16 +9,6 @@ int main (int argc, char * argv[]) {
    // Data file path
    const char* file_path = "data.txt";
 
-
-   // FILE* file2 = fopen(file_path, "r");
-   // print_file(file2);
-   // fclose(file2);
-
-   // FILE* file3 = fopen(file_path, "r");
-   // int file_len = file_length(file3, 500);
-   // printf("File length: %d\n", file_len);
-   // fclose(file3);
-
    // Open data file that contains user data
    FILE* file = fopen(file_path, "r");
    if (file == NULL) {
@@ -40,17 +30,14 @@ int main (int argc, char * argv[]) {
 
    print_user(*current_user);
 
-   sentinel_loop(current_user);
+   sentinel_loop(users, &users_len, current_user);
 
    FILE* file_write = fopen(file_path, "w");
    if (file == NULL) {
       fprintf(stderr, "File creation failed\n");
       exit(EXIT_FAILURE);
    }
-   
-   printf("Here! 0\n");
 
-   printf("Num_users b4 store: %d\n", users_len);
    store_users(users, users_len, file_write);
 
 
@@ -59,5 +46,4 @@ int main (int argc, char * argv[]) {
    free(users);
 
    exit(EXIT_SUCCESS);
-   return 0;
 }

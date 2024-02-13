@@ -5,12 +5,13 @@
 #include "strlib.h"
 #include "users.h"
 
-Account new_user(char* name, int bal, int id, int pin) {
+Account new_user(int id, char* name, int bal, int pin, int is_admin) {
    Account user;
+   user.id = id;
    user.name = name;
    user.bal = bal;
-   user.id = id;
    user.pin = pin;
+   user.is_admin = is_admin;
    return user;
 }
 
@@ -47,13 +48,14 @@ Account* populate_users(Account* users, FILE* file, int* user_count) {
       char* name = strdup(l_trim(tokens[1]));
       int bal = atoi(tokens[2]);
       int pin = atoi(tokens[3]);
+      int admin = atoi(tokens[4]);
 
       for (int i = 0; i < tokens_len; i++) {
          free(tokens[i]);
       }
       free(tokens);
       
-      users[count] = new_user(name, id, bal, pin);
+      users[count] = new_user(id, name, bal, pin, admin);
 
       count++;
    }
@@ -109,7 +111,6 @@ void change_pin(Account *user) {
 char* user_to_csv(Account* user) {
    char* string = malloc(100 * sizeof(char));
 
-   // char* id = malloc(100 * sizeof(char));
    char id[100];
    sprintf(id, "%d", user->id);
    strcpy(string, id);
@@ -129,6 +130,12 @@ char* user_to_csv(Account* user) {
    char pin[4];
    sprintf(pin, "%d", user->pin);
    strcat(string, pin);
+   strcat(string, ",");
+
+   // admin
+   char admin[2];
+   sprintf(admin, "%d", user->is_admin);
+   strcat(string, admin);
 
    printf("String: %s\n", string);
    return string;
@@ -139,11 +146,14 @@ void store_users(Account* users, int users_length, FILE* file) {
    printf("Users_length: %d\n", users_length);
    for (int i = 0; i < users_length; i++) {
       char* string = user_to_csv(&users[i]);
+      strcat(string, "\n");
 
-      printf("CSV - %d: %s\n", i, string);
+      printf("CSV - %d: %s", i, string);
 
       strcat(output, string);
-      fputs(string, file);
+
+      // fputs(string, file);
+      fprintf(file, string, i);
    }
 
    printf("Output:\n%s\n", output);

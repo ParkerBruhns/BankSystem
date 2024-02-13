@@ -10,9 +10,11 @@ typedef struct Account {
    int bal;
    int id;
    int pin;
+   int is_admin;
 } Account;
 
-Account new_user(char* name, int bal, int id, int pin);
+// Account create_user();
+Account new_user(int id, char* name, int bal, int pin, int is_admin);
 void print_user(Account person);
 void deposit(Account* person, int num);
 void withdraw(Account* person, int num);
