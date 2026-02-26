@@ -4,5 +4,3 @@ typedef struct Node {
    Account* data;
    Account* next;
 } Node;
-
-

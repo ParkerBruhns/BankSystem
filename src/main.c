@@ -7,7 +7,7 @@
 
 int main (int argc, char * argv[]) {
    // Data file path
-   const char* file_path = "data.txt";
+   const char* file_path = "assets/data.txt";
 
    // Open data file that contains user data
    FILE* file = fopen(file_path, "r");
