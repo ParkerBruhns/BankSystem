@@ -1,9 +1,9 @@
 #include <stdio.h>
 #include <stdlib.h>
 
-#include "include/strlib.h"
+// #include "include/strlib.h"
+// #include "include/files.h"
 #include "include/users.h"
-#include "include/files.h"
 #include "include/system.h"
 
 int main (int argc, char * argv[]) {
@@ -12,7 +12,7 @@ int main (int argc, char * argv[]) {
 
    // Open data file that contains user data
    FILE* file = fopen(file_path, "r");
-   printf(file_path);
+   // printf(file_path);
    if (file == NULL) {
       fprintf(stderr, "File creation failed\n");
       exit(EXIT_FAILURE);

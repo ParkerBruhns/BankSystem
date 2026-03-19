@@ -149,7 +149,7 @@ void store_users(Account* users, int users_length, FILE* file) {
       char* string = user_to_csv(&users[i]);
       strcat(string, "\n");
 
-      printf("CSV - %d: %s", i, string);
+      // printf("CSV - %d: %s", i, string);
 
       strcat(output, string);
 
@@ -157,5 +157,5 @@ void store_users(Account* users, int users_length, FILE* file) {
       fprintf(file, string, i);
    }
 
-   printf("Output:\n%s\n", output);
+   // printf("Output:\n%s\n", output);
 }

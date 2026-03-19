@@ -58,3 +58,28 @@ char* l_trim(char *s) {
    while(isspace(*s)) s++;
    return s;
 }
+
+int is_integer(char* str) {
+  char* endpoint;
+  long val = strtol(str, &endpoint, 10);
+  if (endpoint == str || *endpoint != '\0') {
+    return 0;
+  }
+  return 1;
+}
+
+int str_contains(char* str, char c) {
+  for (int i = 0; str[i] != '\0'; i++) {
+    if (str[i] == c) {
+      return 1;
+    }
+  }
+
+  return 0;
+}
+
+void to_lower(char* str) {
+  for (int i = 0; str[i] != '\0'; i++) {
+    str[i] = tolower((unsigned char)str[i]);
+  }
+}

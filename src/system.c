@@ -3,9 +3,9 @@
 #include <stdlib.h>
 #include <string.h>
 
+#include "include/system.h"
 #include "include/users.h"
 #include "include/admin.h"
-#include "include/system.h"
 
 Account* login(Account* users, int users_num, int* user_index) {
    Account* user;
@@ -84,7 +84,6 @@ void sentinel_loop(Account* users, int* users_len, Account* user) {
    int admin_console = 0;
    while (choice != 6) {
       // sleep(2);
-      // system("clear");
       if (!admin_console) {
          printf("\nWhat would you like to do?\n");
          printf("\t1: View my current balance\n");
@@ -130,6 +129,8 @@ void sentinel_loop(Account* users, int* users_len, Account* user) {
                break;
             default:
                printf("This is not an option, please select another choice.\n");
+               clear_terminal();
+               sleep(2);
                break;
          }
 
@@ -165,3 +166,8 @@ void sentinel_loop(Account* users, int* users_len, Account* user) {
       } // else
    } // while
 } // func
+  //
+
+void clear_terminal() {
+  printf("\e[1;1H\e[2J");
+}
