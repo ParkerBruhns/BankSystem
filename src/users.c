@@ -2,8 +2,9 @@
 #include <stdio.h>
 #include <stdlib.h>
 #include <string.h>
-#include "strlib.h"
-#include "users.h"
+
+#include "include/strlib.h"
+#include "include/users.h"
 
 Account new_user(int id, char* name, int bal, int pin, int is_admin) {
    Account user;
@@ -74,7 +75,7 @@ void print_users(Account* users, int usersLength) {
 void change_pin(Account *user) {
    int pin;
    int attempts = 0;
-   char* new_pin;
+   char new_pin[10];
 
    printf("What is your current pin? ");
    scanf("%d", &pin);

@@ -1,6 +1,7 @@
 #include <stdio.h>
 #include <stdlib.h>
-#include "files.h"
+
+#include "include/files.h"
 
 int file_length(FILE *file, int max_line_length) {
    int count = 0;

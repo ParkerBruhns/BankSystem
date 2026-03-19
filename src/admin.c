@@ -1,5 +1,6 @@
-#include "users.h"
 #include <stdlib.h>
+
+#include "include/users.h"
 
 void remove_user(Account* users) {
    printf("Option not implemented yet\n");

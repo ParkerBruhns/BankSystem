@@ -1,9 +1,11 @@
-#include "users.h"
-#include "admin.c"
 #include <stdio.h>
 #include <unistd.h>
 #include <stdlib.h>
 #include <string.h>
+
+#include "include/users.h"
+#include "include/admin.h"
+#include "include/system.h"
 
 Account* login(Account* users, int users_num, int* user_index) {
    Account* user;

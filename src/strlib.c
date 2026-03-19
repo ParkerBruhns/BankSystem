@@ -2,7 +2,8 @@
 #include <stdio.h>
 #include <stdlib.h>
 #include <string.h>
-#include "strlib.h"
+
+#include "include/strlib.h"
 
 int string_length(char str[]) {
    int count = 0;
